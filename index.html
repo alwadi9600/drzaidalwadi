@@ -133,7 +133,8 @@ nav.links a:hover{color:var(--accent)}
 form.panel{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;gap:14px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media (max-width:520px){.row2{grid-template-columns:1fr}}
-label{display:grid;gap:6px;font-size:14px;font-weight:500}
+.field{display:grid;gap:6px}
+label{font-size:14px;font-weight:500}
 input,select,textarea{font:400 15px var(--f-body);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);width:100%}
 textarea{min-height:90px;resize:vertical}
 .ok{background:var(--soft);border-radius:10px;padding:12px 14px;font-size:14px}
@@ -240,16 +241,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <form class="panel" id="bookForm" name="booking" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
         <input type="hidden" name="form-name" value="booking"><p hidden><label>لا تملأ هذا الحقل<input name="bot-field"></label></p>
         <div class="row2">
-          <label for="bName">الاسم الكامل<input id="bName" name="name" required autocomplete="name"></label>
-          <label for="bPhone">رقم الهاتف<input id="bPhone" name="phone" required inputmode="tel" dir="ltr" placeholder="07XX XXX XXXX"></label>
+          <div class="field"><label for="bName">الاسم الكامل</label><input id="bName" name="name" required autocomplete="name"></div>
+          <div class="field"><label for="bPhone">رقم الهاتف</label><input id="bPhone" name="phone" required inputmode="tel" dir="ltr" placeholder="07XX XXX XXXX"></div>
         </div>
         <div class="row2">
-          <label for="bService">نوع الخدمة
-            <select id="bService" name="service"><option>كشف واستشارة</option><option>حشوة تجميلية / سد فراغات</option><option>تبديل حشوة معدنية</option><option>حشوة جذر / إعادة حشوة جذر</option><option>حشوة مختبرية</option><option>ابتسامة (هوليوود / بدون برد)</option><option>علاج ألم وتسوس</option><option>أخرى</option></select>
-          </label>
-          <label for="bDate">التاريخ المفضّل<input id="bDate" name="date" type="date"></label>
+          <div class="field"><label for="bService">نوع الخدمة</label><select id="bService" name="service"><option>كشف واستشارة</option><option>حشوة تجميلية / سد فراغات</option><option>تبديل حشوة معدنية</option><option>حشوة جذر / إعادة حشوة جذر</option><option>حشوة مختبرية</option><option>ابتسامة (هوليوود / بدون برد)</option><option>علاج ألم وتسوس</option><option>أخرى</option></select></div>
+          <div class="field"><label for="bDate">التاريخ المفضّل</label><input id="bDate" name="date" type="date"></div>
         </div>
-        <label for="bNote">ملاحظات (اختياري)<textarea id="bNote" name="note" placeholder="اكتب باختصار عن حالتك"></textarea></label>
+        <div class="field"><label for="bNote">ملاحظات (اختياري)</label><textarea id="bNote" name="note" placeholder="اكتب باختصار عن حالتك"></textarea></div>
         <button class="btn" type="submit">أرسل طلب الحجز</button>
         <p class="ok" id="bOk" hidden></p>
       </form>
