@@ -36,6 +36,8 @@
 .portrait-img{display:block;width:100%;max-width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top;border-radius:200px 200px 24px 24px;box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 55%,transparent)}
 .addr .abc{height:44px}
 .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.media.reel{aspect-ratio:auto;height:560px;background:#fff}
+.media.reel iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.75;direction:rtl}
@@ -312,13 +314,32 @@ const SITE = {
   instagram: "https://www.instagram.com/dr.zaid_alwadi/",
   items: [
     { type:"case",    title:"علاج تسوس بين الأسنان",               text:"بحشوة تجميلية بلون السن", img:"img/case-1.jpg" },
-    { type:"case",    title:"تبديل حشوة معدنية",                   text:"بترميم تجميلي بلون السن", img:"img/case-2.jpg" }
+    { type:"case",    title:"تبديل حشوة معدنية",                   text:"بترميم تجميلي بلون السن", img:"img/case-2.jpg" },
+    /* فيديوهات الانستغرام: ضيف ريل جديد بنسخ سطر وتبديل رمز الريل (reel) من رابطه */
+    { type:"video", title:"غلق الفراغات بين الأسنان الأمامية", text:"بالحشوات التجميلية وبمظهر طبيعي", reel:"Dfpwfm-I2rX" },
+    { type:"explain", title:"الحشوة بيها ضمان؟", text:"أكثر سؤال يوصلنا، والجواب بالفيديو", reel:"DfUx7hVRYqT" },
+    { type:"video", title:"الحشوات التجميلية", text:"استعادة شكل السن الطبيعي", reel:"DfKkCtcPyB1" },
+    { type:"explain", title:"إعادة حشوة الجذور", text:"ليش أحياناً حشوة الجذر تحتاج إعادة", reel:"DdhBxznvtqy" },
+    { type:"video", title:"ترميم الأسنان المكسورة", text:"بحشوات تجميلية بشكل طبيعي ومتناسق", reel:"DcooPg0RvQx" },
+    { type:"video", title:"من بريطانيا إلى عيادتنا", text:"شكراً لثقتكم", reel:"DanzcY6NUnf" },
+    { type:"explain", title:"أكثر من سن بنفس الجلسة", text:"نختصر عليك عدد الجلسات", reel:"DYnDQhkNyKn" },
+    { type:"explain", title:"شنو هي الحشوات المختبرية؟", text:"ومتى نسويها بالمختبر بدل العيادة", reel:"DXw6_N7ofx9" },
+    { type:"video", title:"حالة فرّحت العيادة كلها", text:"من يوميات العيادة", reel:"DXj8J45tIjO" },
+    { type:"video", title:"جيل الطيبين", text:"من يوميات العيادة", reel:"DXC1dNoRgeO" },
+    { type:"explain", title:"لا تخلي المسكن يخدعك", text:"الوجع يرجع إذا ما تعالج السن", reel:"DWPDJ0iDYxU" },
+    { type:"explain", title:"ألم السن إنذار", text:"لا تتجاهله قبل ما تكبر المشكلة", reel:"DWCfKaWjRSz" },
+    { type:"explain", title:"الابتسامة بدون برد", text:"شنو موضوعها ومنو يناسبه", reel:"C7moG2vOBwd" },
+    { type:"explain", title:"كم نوع ابتسامة؟", text:"ومنو الصح بيهم", reel:"C7UZ9tpKB1T" },
+    { type:"video", title:"العلاج بجهاز الليزر", text:"بدون ألم", reel:"C7CpIN0K_aq" },
+    { type:"video", title:"منو يكدر يتحمل ألم السن؟", text:"من يوميات العيادة", reel:"C6zLLL5rrAi" },
+    { type:"video", title:"Love what you do", text:"من يوميات العيادة", reel:"CX6dvmQBs3z" }
   ]
 };
 /* ========================================== */
 
 const label = {case:"قبل وبعد", video:"فيديو", explain:"شرح"};
-function media(t,img){
+function media(t,img,reel){
+  if(reel) return `<iframe src="https://www.instagram.com/reel/${reel}/embed" title="فيديو من انستغرام" loading="lazy" allowfullscreen scrolling="no"></iframe>`;
   if(img) return `<img src="${img}" alt="صورة الحالة قبل وبعد العلاج" loading="lazy">`;
   if(t==="case") return '<div class="ba"><div class="after">بعد</div><div class="before">قبل</div></div>';
   if(t==="video") return '<span class="play" aria-hidden="true"></span>';
@@ -327,7 +348,7 @@ function media(t,img){
 function render(f){
   const list=SITE.items.filter(i=>f==="all"||i.type===f); document.getElementById("emptyNote").hidden=list.length>0;
   document.getElementById("grid").innerHTML = list.map(i=>`
-    <article class="card"><div class="media">${media(i.type,i.img)}${i.img?"":`<span class="chip">${label[i.type]}</span>`}</div>
+    <article class="card"><div class="media${i.reel?' reel':''}">${media(i.type,i.img,i.reel)}${(i.img||i.reel)?"":`<span class="chip">${label[i.type]}</span>`}</div>
     <div class="body"><h3 class="${i.title.startsWith('مثال')?'ph':''}">${i.title}</h3><p>${i.text}</p></div></article>`).join("");
 }
 render("all");
