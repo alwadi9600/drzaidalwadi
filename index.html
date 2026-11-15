@@ -37,6 +37,8 @@
 .addr .abc{height:44px}
 .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .media.reel{aspect-ratio:auto;height:560px;background:#fff}
+.more-row{display:flex;justify-content:center;margin-top:24px}
+.more-row:has(#moreVideos[hidden]){display:none}
 .media.reel iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 
 *{box-sizing:border-box}
@@ -125,14 +127,14 @@ nav.links a:hover{color:var(--accent)}
 .book{display:grid;grid-template-columns:.9fr 1.1fr;gap:32px;align-items:start}
 @media (max-width:860px){.book{grid-template-columns:1fr}}
 .phones{display:grid;gap:12px}
-.phone{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.phone{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .phone .num{font-family:var(--f-display);font-size:20px;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
 .phone small{display:block;color:var(--muted);font-size:13px}
 .mini{font:500 13px var(--f-body);padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none}
 .hours{margin-top:18px;border-collapse:collapse;width:100%;font-size:14px}
 .hours td{padding:7px 0;border-bottom:1px solid var(--line)}
 .hours td:last-child{text-align:left;color:var(--muted);font-variant-numeric:tabular-nums}
-form.panel{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;gap:14px}
+form.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;gap:14px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media (max-width:520px){.row2{grid-template-columns:1fr}}
 .field{display:grid;gap:6px}
@@ -144,7 +146,7 @@ textarea{min-height:90px;resize:vertical}
 /* consult */
 .consult{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 @media (max-width:860px){.consult{grid-template-columns:1fr}}
-.opt{border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;gap:10px;align-content:start;background:var(--surface)}
+.opt{border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;gap:10px;align-content:start;background:var(--bg)}
 .opt .ic{width:42px;height:42px;border-radius:12px;background:var(--soft);color:var(--accent);display:grid;place-items:center}
 .opt h3{font-size:18px}
 .opt p{color:var(--muted);font-size:14px}
@@ -173,7 +175,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <div class="wrap">
     <div class="brand"><span>د. زيد الوادي</span><span class="sep" aria-hidden="true"></span><img class="abc" src="img/abc-logo.png" alt="ABC Dental Care"></div>
     <nav class="links" aria-label="أقسام الصفحة">
-      <a href="#about">عنّي</a><a href="#cases">الحالات</a><a href="#booking">الحجز</a><a href="#consult">استشارة</a><a href="#location">الموقع</a>
+      <a href="#about">عنّي</a><a href="#cases">الحالات</a><a href="#videos">الفيديوهات</a><a href="#booking">الحجز</a><a href="#consult">استشارة</a><a href="#location">الموقع</a>
     </nav>
     <a class="btn" href="#booking">احجز موعد</a>
   </div>
@@ -217,19 +219,26 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <section id="cases">
   <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">من شغلنا</span><h2>حالات قبل وبعد، فيديوهات وشروحات</h2><p>حالات حقيقية من العيادة، وشروحات تجاوب على أسئلتكم.</p></div>
-    <div class="tabs" role="group" aria-label="تصفية المحتوى">
-      <button class="tab" aria-pressed="true" data-f="all">الكل</button>
-      <button class="tab" aria-pressed="false" data-f="case">قبل وبعد</button>
-      <button class="tab" aria-pressed="false" data-f="video">فيديو</button>
-      <button class="tab" aria-pressed="false" data-f="explain">شروحات</button>
-    </div>
-    <div class="grid" id="grid"></div>
-    <p class="empty-note" id="emptyNote" hidden>قريباً نضيف محتوى بهذا القسم. تابعنا على الانستغرام حتى تشوف الجديد.</p>
+    <div class="sec-head"><span class="eyebrow">من شغلنا</span><h2>حالات قبل وبعد</h2><p>صور حقيقية لحالات من العيادة، قبل العلاج وبعده.</p></div>
+    <div class="grid" id="casesGrid"></div>
   </div>
 </section>
 
-<section class="band" id="booking">
+<section class="band" id="videos">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">فيديوهات</span><h2>فيديوهات وشروحات</h2><p>شروحات تجاوب على أسئلتكم، ويوميات من العيادة. كل فيديو جديد بالانستغرام ينضاف هنا.</p></div>
+    <div class="tabs" role="group" aria-label="تصفية الفيديوهات">
+      <button class="tab" aria-pressed="true" data-f="all">الكل</button>
+      <button class="tab" aria-pressed="false" data-f="video">فيديو</button>
+      <button class="tab" aria-pressed="false" data-f="explain">شروحات</button>
+    </div>
+    <div class="grid" id="videoGrid"></div>
+    <p class="empty-note" id="emptyNote" hidden>قريباً نضيف فيديوهات بهذا القسم. تابعنا على الانستغرام حتى تشوف الجديد.</p>
+    <div class="more-row"><button class="btn ghost" type="button" id="moreVideos" hidden>عرض فيديوهات أكثر</button></div>
+  </div>
+</section>
+
+<section id="booking">
   <div class="wrap">
     <div class="sec-head"><span class="eyebrow">الحجز</span><h2>احجز موعدك</h2><p>اتصل مباشرة، أو املأ الطلب ويوصلنا على الإيميل ونتواصل وياك لتأكيد الموعد.</p></div>
     <div class="book">
@@ -258,7 +267,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   </div>
 </section>
 
-<section id="consult">
+<section class="band" id="consult">
   <div class="wrap">
     <div class="sec-head"><span class="eyebrow">استشارة</span><h2>تحدث مع الطبيب</h2><p>إذا عندك سؤال قبل لا تحجز، اختار الطريقة اللي تناسبك.</p></div>
     <div class="consult">
@@ -281,7 +290,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   </div>
 </section>
 
-<section class="band" id="location">
+<section id="location">
   <div class="wrap">
     <div class="sec-head"><span class="eyebrow">الموقع</span><h2>موقع العيادة</h2></div>
     <div class="mapbox">
@@ -312,6 +321,10 @@ const SITE = {
   ],
   whatsapp: "9647833001996",
   instagram: "https://www.instagram.com/dr.zaid_alwadi/",
+  /* رابط خلاصة الانستغرام (JSON) من Behold: كل ريل جديد ينضاف للفيديوهات تلقائياً */
+  instagramFeed: "",
+  /* ريلز ما نريدها تطلع أبداً، حتى لو جت من الانستغرام */
+  hiddenReels: ["C6zLLL5rrAi","C7CpIN0K_aq","C7UZ9tpKB1T","C7moG2vOBwd"],
   items: [
     { type:"case",    title:"علاج تسوس بين الأسنان",               text:"بحشوة تجميلية بلون السن", img:"img/case-1.jpg" },
     { type:"case",    title:"تبديل حشوة معدنية",                   text:"بترميم تجميلي بلون السن", img:"img/case-2.jpg" },
@@ -341,17 +354,54 @@ function media(t,img,reel){
   if(t==="video") return '<span class="play" aria-hidden="true"></span>';
   return '<div style="position:absolute;inset:0;display:grid;place-items:center;color:var(--accent);font-family:var(--f-display);font-size:40px">؟</div>';
 }
-function render(f){
-  const list=SITE.items.filter(i=>f==="all"||i.type===f); document.getElementById("emptyNote").hidden=list.length>0;
-  document.getElementById("grid").innerHTML = list.map(i=>`
-    <article class="card"><div class="media${i.reel?' reel':''}">${media(i.type,i.img,i.reel)}${(i.img||i.reel)?"":`<span class="chip">${label[i.type]}</span>`}</div>
-    <div class="body"><h3 class="${i.title.startsWith('مثال')?'ph':''}">${i.title}</h3><p>${i.text}</p></div></article>`).join("");
+function card(i){
+  return `<article class="card"><div class="media${i.reel?' reel':''}">${media(i.type,i.img,i.reel)}${(i.img||i.reel)?"":`<span class="chip">${label[i.type]}</span>`}</div>
+    <div class="body"><h3>${esc(i.title)}</h3>${i.text?`<p>${esc(i.text)}</p>`:""}</div></article>`;
 }
-render("all");
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+// الحالات (صور قبل وبعد)
+document.getElementById("casesGrid").innerHTML = SITE.items.filter(i=>i.img).map(card).join("");
+
+// الفيديوهات: القائمة اليدوية + كل ريل جديد من الانستغرام تلقائياً
+let videos = SITE.items.filter(i=>i.reel && !SITE.hiddenReels.includes(i.reel));
+let filter="all", shown=6;
+function renderVideos(){
+  const list=videos.filter(i=>filter==="all"||i.type===filter);
+  document.getElementById("emptyNote").hidden=list.length>0;
+  document.getElementById("videoGrid").innerHTML=list.slice(0,shown).map(card).join("");
+  document.getElementById("moreVideos").hidden=list.length<=shown;
+}
+document.getElementById("moreVideos").addEventListener("click",()=>{shown+=6;renderVideos()});
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{
   document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-pressed",x===b));
-  render(b.dataset.f);
+  filter=b.dataset.f; shown=6; renderVideos();
 }));
+renderVideos();
+
+async function loadInstagramFeed(){
+  if(!SITE.instagramFeed) return;
+  try{
+    const r=await fetch(SITE.instagramFeed); if(!r.ok) return;
+    const d=await r.json(); const posts=Array.isArray(d)?d:(d.posts||[]);
+    const manual=Object.fromEntries(videos.map(v=>[v.reel,v]));
+    const fromFeed=[];
+    for(const p of posts){
+      const m=(p.permalink||"").match(/\/(?:reel|reels|p|tv)\/([^/?#]+)/);
+      const isVideo=p.mediaType==="VIDEO"||p.isReel;
+      if(!m||!isVideo) continue;
+      const code=m[1];
+      if(SITE.hiddenReels.includes(code)) continue;
+      if(manual[code]){fromFeed.push(manual[code]);delete manual[code];continue;}
+      const cap=(p.prunedCaption||p.caption||"").replace(/#\S+/g,"").trim();
+      const first=cap.split("\n").map(x=>x.trim()).filter(Boolean)[0]||"فيديو جديد من العيادة";
+      fromFeed.push({type:"video",title:first.length>70?first.slice(0,67)+"…":first,text:"",reel:code});
+    }
+    videos=[...fromFeed,...Object.values(manual)];
+    renderVideos();
+  }catch(_){}
+}
+loadInstagramFeed();
 
 document.getElementById("phones").innerHTML = SITE.phones.map((p,i)=>`
   <div class="phone"><div><small>${p.label}</small><span class="num" id="n${i}">${p.number}</span></div>
