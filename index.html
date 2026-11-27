@@ -20,6 +20,7 @@
   --bg:#f4f8f9; --surface:#ffffff; --ink:#102c3d; --muted:#557080;
   --accent:#187890; --accent-ink:#ffffff; --accent2:#408088; --soft:#e4f0f2; --gold:#c08a3e; --line:#d4e3e7;
   --navy:#103850; --on-navy:#ffffff; --on-navy-muted:#b9d3dc; --hl:#7fd3df; --logo-filter:none;
+  --dx-red:#c8102e; --dx-red-deep:#8a0b20; --dx-on:#ffffff; --dx-hl:#ffd58a;
   --f-display:"Cairo","IBM Plex Sans Arabic",system-ui,sans-serif;
   --f-body:"IBM Plex Sans Arabic",system-ui,sans-serif;
 }
@@ -42,7 +43,7 @@
 .media.reel iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.75;direction:rtl}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.75}
 h1,h2,h3{font-family:var(--f-display);line-height:1.3;text-wrap:balance;margin:0}
 p{margin:0}
 a{color:var(--accent)}
@@ -133,7 +134,7 @@ nav.links a:hover{color:var(--accent)}
 .mini{font:500 13px var(--f-body);padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none}
 .hours{margin-top:18px;border-collapse:collapse;width:100%;font-size:14px}
 .hours td{padding:7px 0;border-bottom:1px solid var(--line)}
-.hours td:last-child{text-align:left;color:var(--muted);font-variant-numeric:tabular-nums}
+.hours td:last-child{text-align:end;color:var(--muted);font-variant-numeric:tabular-nums}
 form.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;gap:14px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media (max-width:520px){.row2{grid-template-columns:1fr}}
@@ -172,15 +173,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 /* ===== خانة الجالية العراقية خارج العراق ===== */
 .dx{padding-block:28px;background:var(--soft);border-bottom:1px solid var(--line)}
 .dx.en .dx-ar,.dx.ar .dx-en{display:none!important}
-.dx-box{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 18px 40px -28px rgb(16 56 80 / .45)}
-.dx-bar{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;padding:20px 22px}
+.dx-box{background:var(--surface);border:2px solid var(--dx-red);border-radius:20px;overflow:hidden;box-shadow:0 20px 44px -24px color-mix(in srgb,var(--dx-red) 70%,transparent)}
+.dx-bar{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;padding:22px 24px;background:linear-gradient(120deg,var(--dx-red),var(--dx-red-deep));color:var(--dx-on)}
 .dx-bar>*{min-width:0}
-.dx-plane{width:52px;height:52px;border-radius:14px;background:var(--navy);display:grid;place-items:center;color:var(--hl)}
-.dx-tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,transparent);padding:2px 12px;border-radius:999px}
-.dx-flag{display:inline-block;width:20px;height:13px;border-radius:2px;background:linear-gradient(#ce1126 0 33.3%,#fff 33.3% 66.6%,#111 66.6%);box-shadow:0 0 0 1px var(--line)}
-.dx-bar h2{font-size:clamp(18px,2.6vw,24px);margin-top:6px}
-.dx-bar h2 em{font-style:normal;color:var(--accent)}
-.dx-toggle{white-space:nowrap}
+.dx-plane{width:52px;height:52px;border-radius:14px;background:rgb(255 255 255 / .16);display:grid;place-items:center;color:var(--dx-on)}
+.dx-tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--dx-on);background:rgb(255 255 255 / .18);padding:3px 12px;border-radius:999px}
+.dx-flag{display:inline-block;width:20px;height:13px;border-radius:2px;background:linear-gradient(#ce1126 0 33.3%,#fff 33.3% 66.6%,#111 66.6%);box-shadow:0 0 0 1px rgb(255 255 255 / .6)}
+.dx-bar h2{font-size:clamp(18px,2.6vw,25px);margin-top:6px}
+.dx-bar h2 em{font-style:normal;color:var(--dx-hl)}
+.dx-toggle{white-space:nowrap;background:var(--dx-on);color:var(--dx-red);font-weight:700}
+@keyframes dxPulse{0%{box-shadow:0 0 0 0 rgb(255 255 255 / .6)}70%{box-shadow:0 0 0 12px rgb(255 255 255 / 0)}100%{box-shadow:0 0 0 0 rgb(255 255 255 / 0)}}
+@media (prefers-reduced-motion:no-preference){.dx-toggle[aria-expanded="false"]{animation:dxPulse 2.2s infinite}}
 .dx-toggle .chev{display:inline-block;transition:transform .2s}
 .dx-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
 .dx-panel{border-top:1px solid var(--line);padding:26px 22px 28px;display:grid;gap:28px}
@@ -212,33 +215,49 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .dx-cta .btn{background:#1f9d55;color:#fff}
 @media (max-width:860px){.dx-steps{grid-template-columns:1fr 1fr}.dx-two{grid-template-columns:1fr}}
 @media (max-width:560px){.dx-bar{grid-template-columns:1fr;gap:12px}.dx-plane{display:none}.dx-toggle{justify-self:start}.dx-steps{grid-template-columns:1fr}}
+
+/* ===== مبدّل اللغة ===== */
+.top-act{display:flex;align-items:center;gap:10px}
+.lang-sw{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+.lang-sw button{border:0;background:transparent;color:var(--muted);font:600 13px var(--f-body);padding:7px 12px;cursor:pointer}
+.lang-sw button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+[dir="ltr"] .play::before{transform:none}
+@media (max-width:440px){.top-act .btn{display:none}}
+nav.links{min-width:0}
+@media (max-width:1020px){nav.links{gap:14px;font-size:14px}}
+@media (max-width:900px){nav.links{display:none}}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <div class="brand"><span>د. زيد الوادي</span><span class="sep" aria-hidden="true"></span><img class="abc" src="img/abc-logo.png" alt="ABC Dental Care"></div>
+    <div class="brand"><span data-en="Dr. Zaid Al-Wadi">د. زيد الوادي</span><span class="sep" aria-hidden="true"></span><img class="abc" src="img/abc-logo.png" alt="ABC Dental Care"></div>
     <nav class="links" aria-label="أقسام الصفحة">
-      <a href="#abroad">للمغتربين</a><a href="#about">عنّي</a><a href="#cases">الحالات</a><a href="#videos">الفيديوهات</a><a href="#booking">الحجز</a><a href="#consult">استشارة</a><a href="#location">الموقع</a>
+      <a href="#abroad" data-en="Living abroad">للمغتربين</a><a href="#about" data-en="About">عنّي</a><a href="#cases" data-en="Cases">الحالات</a><a href="#videos" data-en="Videos">الفيديوهات</a><a href="#booking" data-en="Booking">الحجز</a><a href="#consult" data-en="Consultation">استشارة</a><a href="#location" data-en="Location">الموقع</a>
     </nav>
-    <a class="btn" href="#booking">احجز موعد</a>
+    <div class="top-act">
+      <div class="lang-sw" role="group" aria-label="Language / اللغة">
+        <button type="button" data-lang="ar" aria-pressed="true">عربي</button><button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="btn" href="#booking" data-en="Book now">احجز موعد</a>
+    </div>
   </div>
 </header>
 
 <section class="hero">
   <div class="wrap">
     <div>
-      <p class="eyebrow">د. زيد الوادي · طبيب أسنان · عيادة ABC</p>
-      <h1 style="margin-top:10px">صحة أسنانك<br><span class="ribbon">تبدأ من هنا</span></h1>
-      <p class="lead">طبيب أسنان تجميلي مختص بالحشوات التجميلية وإعادة تأهيل الفم<br>عيادة ABC لطب وتجميل الأسنان – المنصور، شارع 14 رمضان</p>
+      <p class="eyebrow" data-en="Dr. Zaid Al-Wadi · Dentist · ABC Clinic">د. زيد الوادي · طبيب أسنان · عيادة ABC</p>
+      <h1 style="margin-top:10px" data-en="Your dental health<br><span class='ribbon'>starts here</span>">صحة أسنانك<br><span class="ribbon">تبدأ من هنا</span></h1>
+      <p class="lead" data-en="Cosmetic dentist specializing in cosmetic fillings and oral rehabilitation<br>ABC Dental &amp; Cosmetic Clinic – Al-Mansour, 14 Ramadan Street, Baghdad">طبيب أسنان تجميلي مختص بالحشوات التجميلية وإعادة تأهيل الفم<br>عيادة ABC لطب وتجميل الأسنان – المنصور، شارع 14 رمضان</p>
       <div class="cta">
-        <a class="btn" href="#booking">احجز موعدك</a>
-        <a class="btn ghost" href="#consult">استشارة أونلاين</a>
+        <a class="btn" href="#booking" data-en="Book your appointment">احجز موعدك</a>
+        <a class="btn ghost" href="#consult" data-en="Online consultation">استشارة أونلاين</a>
       </div>
       <div class="facts">
-        <div><b>4.9 ★</b><small>تقييم العيادة على Google · 38 مراجعة</small></div>
-        <div><b>جلسة وحدة</b><small>حشوة جذر وتجميلية سوية</small></div>
-        <div><b>+7</b><small>سنوات خبرة</small></div>
+        <div><b>4.9 ★</b><small data-en="Clinic rating on Google · 38 reviews">تقييم العيادة على Google · 38 مراجعة</small></div>
+        <div><b data-en="One session">جلسة وحدة</b><small data-en="Root canal and cosmetic filling together">حشوة جذر وتجميلية سوية</small></div>
+        <div><b>+7</b><small data-en="Years of experience">سنوات خبرة</small></div>
       </div>
     </div>
     <img class="portrait-img" src="img/zaid.jpg" alt="د. زيد الوادي بالسكراب داخل عيادة ABC" width="576" height="720">
@@ -246,7 +265,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 </section>
 
 <!-- ===== خانة الجالية العراقية خارج العراق ===== -->
-<section class="dx ar" id="abroad" dir="rtl">
+<section class="dx ar" id="abroad">
   <div class="wrap">
     <div class="dx-box">
       <div class="dx-bar">
@@ -261,10 +280,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <div class="dx-panel" id="dxPanel" hidden>
         <div class="dx-lang">
           <p><span class="dx-ar">ساكن بأمريكا، كندا، أوروبا أو أستراليا؟ برنامج VIP بجلسات مكثّفة، نبدي ويّاك أونلاين وانت بعدك ببلدك، وتوصل وخطة علاجك ومواعيدك جاهزة.</span><span class="dx-en">Living in the US, Canada, Europe or Australia? A VIP program with intensive sessions. We start with you online while you're still at home, so you land with your plan and appointments ready.</span></p>
-          <div class="dx-seg" role="group" aria-label="Language">
-            <button type="button" id="dxAr" aria-pressed="true">عربي</button>
-            <button type="button" id="dxEn" aria-pressed="false">English</button>
-          </div>
         </div>
 
         <div>
@@ -282,10 +297,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
             <h3 class="dx-t"><span class="dx-ar">المدة التقريبية للعلاج</span><span class="dx-en">Typical treatment time</span></h3>
             <table class="dx-dur">
               <tr><td><span class="dx-ar">حشوات تجميلية وتبديل الحشوات المعدنية</span><span class="dx-en">Cosmetic fillings &amp; replacing metal fillings</span></td><td><span class="dx-ar">نفس الجلسة</span><span class="dx-en">Same session</span></td></tr>
-              <tr><td><span class="dx-ar">حشوة جذر ويّه الحشوة التجميلية</span><span class="dx-en">Root canal with cosmetic filling</span></td><td><span class="dx-ar">١–٣ أيام</span><span class="dx-en">1–3 days</span></td></tr>
+              <tr><td><span class="dx-ar">حشوة الجذر</span><span class="dx-en">Root canal treatment</span></td><td><span class="dx-ar">نفس الجلسة</span><span class="dx-en">Same session</span></td></tr>
               <tr><td><span class="dx-ar">حشوات مختبرية</span><span class="dx-en">Lab-made inlays / onlays</span></td><td><span class="dx-ar">٣–٥ أيام</span><span class="dx-en">3–5 days</span></td></tr>
-              <tr><td><span class="dx-ar">ابتسامة هوليوود / بدون برد</span><span class="dx-en">Smile makeover / no-prep veneers</span></td><td><span class="dx-ar">٥–٧ أيام</span><span class="dx-en">5–7 days</span></td></tr>
-              <tr><td><span class="dx-ar">إعادة تأهيل الفم الشاملة</span><span class="dx-en">Full-mouth rehabilitation</span></td><td><span class="dx-ar">٧–١٠ أيام</span><span class="dx-en">7–10 days</span></td></tr>
+              <tr><td><span class="dx-ar">تركيب الأسنان</span><span class="dx-en">Dental prosthetics (crowns &amp; bridges)</span></td><td><span class="dx-ar">٥ أيام</span><span class="dx-en">5 days</span></td></tr>
+              <tr><td><span class="dx-ar">ابتسامة هوليوود</span><span class="dx-en">Hollywood smile</span></td><td><span class="dx-ar">أسبوعين</span><span class="dx-en">2 weeks</span></td></tr>
+              <tr><td><span class="dx-ar">إعادة تأهيل الفم الشاملة</span><span class="dx-en">Full-mouth rehabilitation</span></td><td><span class="dx-ar">بعد الاستشارة</span><span class="dx-en">After consultation</span></td></tr>
+              <tr><td><span class="dx-ar">زراعة الأسنان</span><span class="dx-en">Dental implants</span></td><td><span class="dx-ar">بعد الاستشارة</span><span class="dx-en">After consultation</span></td></tr>
             </table>
             <p class="dx-fine"><span class="dx-ar">* المدة والكلفة النهائية تتحدد بالاستشارة حسب حالتك.</span><span class="dx-en">* Final timeline and cost are set in your consult, based on your case.</span></p>
           </div>
@@ -313,64 +330,64 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <section class="band" id="about">
   <div class="wrap about">
     <div>
-      <div class="sec-head"><span class="eyebrow">نبذة عني</span><h2>د. زيد الوادي</h2></div>
+      <div class="sec-head"><span class="eyebrow" data-en="About me">نبذة عني</span><h2 data-en="Dr. Zaid Al-Wadi">د. زيد الوادي</h2></div>
       <p class="quote" aria-hidden="true">❞</p>
-      <p>طبيب أسنان تجميلي، خريج طب وجراحة الفم والأسنان، وعندي أكثر من 7 سنوات خبرة. أشتغل بالحشوات التجميلية وإعادة تأهيل الفم: سد الفراغات، تبديل الحشوات المعدنية القديمة بحشوات بلون السن، وترميم الأسنان المكسورة.</p>
-      <p>أحب أشرح لكل مراجع حالته وخطة علاجه قبل لا نبدي، وأحاول قدر الإمكان نخلص الحشوة الجذرية والتجميلية بجلسة وحدة حتى نوفر وقتك.</p>
+      <p data-en="I'm a cosmetic dentist with a degree in oral and dental surgery and more than 7 years of experience. I focus on cosmetic fillings and oral rehabilitation: closing gaps, replacing old metal fillings with tooth-colored ones, and restoring broken teeth.">طبيب أسنان تجميلي، خريج طب وجراحة الفم والأسنان، وعندي أكثر من 7 سنوات خبرة. أشتغل بالحشوات التجميلية وإعادة تأهيل الفم: سد الفراغات، تبديل الحشوات المعدنية القديمة بحشوات بلون السن، وترميم الأسنان المكسورة.</p>
+      <p data-en="I like to walk every patient through their case and treatment plan before we start, and whenever possible I finish the root canal and the cosmetic filling in one session to save you time.">أحب أشرح لكل مراجع حالته وخطة علاجه قبل لا نبدي، وأحاول قدر الإمكان نخلص الحشوة الجذرية والتجميلية بجلسة وحدة حتى نوفر وقتك.</p>
     </div>
     <ul class="creds">
-      <li><span class="yr">B.D.S</span><span>بكالوريوس طب وجراحة الفم والأسنان</span></li>
-      <li><span class="yr">+7</span><span>سنوات خبرة بالحشوات التجميلية وحشوات الجذر وتجميل الابتسامة</span></li>
-      <li><span class="yr">الآن</span><span>طبيب أسنان بعيادة ABC لطب وتجميل الأسنان – بغداد، المنصور</span></li>
+      <li><span class="yr">B.D.S</span><span data-en="Bachelor of Oral and Dental Surgery">بكالوريوس طب وجراحة الفم والأسنان</span></li>
+      <li><span class="yr">+7</span><span data-en="Years of experience in cosmetic fillings, root canals and smile design">سنوات خبرة بالحشوات التجميلية وحشوات الجذر وتجميل الابتسامة</span></li>
+      <li><span class="yr" data-en="Now">الآن</span><span data-en="Dentist at ABC Dental &amp; Cosmetic Clinic – Al-Mansour, Baghdad">طبيب أسنان بعيادة ABC لطب وتجميل الأسنان – بغداد، المنصور</span></li>
     </ul>
   </div>
 </section>
 
 <section id="cases">
   <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">من شغلنا</span><h2>حالات قبل وبعد</h2><p>صور حقيقية لحالات من العيادة، قبل العلاج وبعده.</p></div>
+    <div class="sec-head"><span class="eyebrow" data-en="From our work">من شغلنا</span><h2 data-en="Before &amp; after cases">حالات قبل وبعد</h2><p data-en="Real cases from the clinic, before and after treatment.">صور حقيقية لحالات من العيادة، قبل العلاج وبعده.</p></div>
     <div class="grid" id="casesGrid"></div>
   </div>
 </section>
 
 <section class="band" id="videos">
   <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">فيديوهات</span><h2>فيديوهات وشروحات وزراعة الأسنان</h2><p>شروحات تجاوب على أسئلتكم، ويوميات من العيادة. كل فيديو جديد بالانستغرام ينضاف هنا.</p></div>
+    <div class="sec-head"><span class="eyebrow" data-en="Videos">فيديوهات</span><h2 data-en="Videos, explainers and dental implants">فيديوهات وشروحات وزراعة الأسنان</h2><p data-en="Explainers that answer your questions, plus clinic diaries. Every new Instagram video is added here.">شروحات تجاوب على أسئلتكم، ويوميات من العيادة. كل فيديو جديد بالانستغرام ينضاف هنا.</p></div>
     <div class="tabs" role="group" aria-label="تصفية الفيديوهات">
-      <button class="tab" aria-pressed="true" data-f="all">الكل</button>
-      <button class="tab" aria-pressed="false" data-f="video">فيديو</button>
-      <button class="tab" aria-pressed="false" data-f="explain">شروحات</button>
-      <button class="tab" aria-pressed="false" data-f="implant">زراعة الأسنان</button>
+      <button class="tab" aria-pressed="true" data-f="all" data-en="All">الكل</button>
+      <button class="tab" aria-pressed="false" data-f="video" data-en="Videos">فيديو</button>
+      <button class="tab" aria-pressed="false" data-f="explain" data-en="Explainers">شروحات</button>
+      <button class="tab" aria-pressed="false" data-f="implant" data-en="Dental implants">زراعة الأسنان</button>
     </div>
     <div class="grid" id="videoGrid"></div>
-    <p class="empty-note" id="emptyNote" hidden>قريباً نضيف فيديوهات بهذا القسم. تابعنا على الانستغرام حتى تشوف الجديد.</p>
-    <div class="more-row"><button class="btn ghost" type="button" id="moreVideos" hidden>عرض فيديوهات أكثر</button></div>
+    <p class="empty-note" id="emptyNote" hidden data-en="More videos coming soon. Follow us on Instagram to see what's new.">قريباً نضيف فيديوهات بهذا القسم. تابعنا على الانستغرام حتى تشوف الجديد.</p>
+    <div class="more-row"><button class="btn ghost" type="button" id="moreVideos" hidden data-en="Show more videos">عرض فيديوهات أكثر</button></div>
   </div>
 </section>
 
 <section id="booking">
   <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">الحجز</span><h2>احجز موعدك</h2><p>اتصل مباشرة، أو املأ الطلب ويوصلنا على الإيميل ونتواصل وياك لتأكيد الموعد.</p></div>
+    <div class="sec-head"><span class="eyebrow" data-en="Booking">الحجز</span><h2 data-en="Book your appointment">احجز موعدك</h2><p data-en="Call us directly, or fill in the request and it reaches us by email. We'll contact you to confirm your appointment.">اتصل مباشرة، أو املأ الطلب ويوصلنا على الإيميل ونتواصل وياك لتأكيد الموعد.</p></div>
     <div class="book">
       <div>
         <div class="phones" id="phones"></div>
         <table class="hours" aria-label="أوقات الدوام">
-          <tr><td>السبت – الخميس</td><td>12:00 ظهراً – 9:30 مساءً</td></tr>
-          <tr><td>الجمعة</td><td>3:00 عصراً – 9:00 مساءً</td></tr>
+          <tr><td data-en="Saturday – Thursday">السبت – الخميس</td><td data-en="12:00 PM – 9:30 PM">12:00 ظهراً – 9:30 مساءً</td></tr>
+          <tr><td data-en="Friday">الجمعة</td><td data-en="3:00 PM – 9:00 PM">3:00 عصراً – 9:00 مساءً</td></tr>
         </table>
       </div>
       <form class="panel" id="bookForm" name="booking" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
         <input type="hidden" name="form-name" value="booking"><p hidden><label>لا تملأ هذا الحقل<input name="bot-field"></label></p>
         <div class="row2">
-          <div class="field"><label for="bName">الاسم الكامل</label><input id="bName" name="name" required autocomplete="name"></div>
-          <div class="field"><label for="bPhone">رقم الهاتف</label><input id="bPhone" name="phone" required inputmode="tel" dir="ltr" placeholder="07XX XXX XXXX"></div>
+          <div class="field"><label for="bName" data-en="Full name">الاسم الكامل</label><input id="bName" name="name" required autocomplete="name"></div>
+          <div class="field"><label for="bPhone" data-en="Phone number">رقم الهاتف</label><input id="bPhone" name="phone" required inputmode="tel" dir="ltr" placeholder="07XX XXX XXXX"></div>
         </div>
         <div class="row2">
-          <div class="field"><label for="bService">نوع الخدمة</label><select id="bService" name="service"><option>كشف واستشارة</option><option>حشوة تجميلية / سد فراغات</option><option>تبديل حشوة معدنية</option><option>حشوة جذر / إعادة حشوة جذر</option><option>حشوة مختبرية</option><option>ابتسامة (هوليوود / بدون برد)</option><option>علاج ألم وتسوس</option><option>أخرى</option></select></div>
-          <div class="field"><label for="bDate">التاريخ المفضّل</label><input id="bDate" name="date" type="date"></div>
+          <div class="field"><label for="bService" data-en="Service">نوع الخدمة</label><select id="bService" name="service"><option value="كشف واستشارة" data-en="Check-up &amp; consultation">كشف واستشارة</option><option value="حشوة تجميلية / سد فراغات" data-en="Cosmetic filling / closing gaps">حشوة تجميلية / سد فراغات</option><option value="تبديل حشوة معدنية" data-en="Replacing a metal filling">تبديل حشوة معدنية</option><option value="حشوة جذر / إعادة حشوة جذر" data-en="Root canal / retreatment">حشوة جذر / إعادة حشوة جذر</option><option value="حشوة مختبرية" data-en="Lab-made filling">حشوة مختبرية</option><option value="ابتسامة (هوليوود / بدون برد)" data-en="Smile makeover (Hollywood / no-prep)">ابتسامة (هوليوود / بدون برد)</option><option value="علاج ألم وتسوس" data-en="Pain &amp; decay treatment">علاج ألم وتسوس</option><option value="أخرى" data-en="Other">أخرى</option></select></div>
+          <div class="field"><label for="bDate" data-en="Preferred date">التاريخ المفضّل</label><input id="bDate" name="date" type="date"></div>
         </div>
-        <div class="field"><label for="bNote">ملاحظات (اختياري)</label><textarea id="bNote" name="note" placeholder="اكتب باختصار عن حالتك"></textarea></div>
-        <button class="btn" type="submit">أرسل طلب الحجز</button>
+        <div class="field"><label for="bNote" data-en="Notes (optional)">ملاحظات (اختياري)</label><textarea id="bNote" name="note" placeholder="اكتب باختصار عن حالتك" data-en-ph="Briefly describe your case"></textarea></div>
+        <button class="btn" type="submit" data-en="Send booking request">أرسل طلب الحجز</button>
         <p class="ok" id="bOk" hidden></p>
       </form>
     </div>
@@ -379,21 +396,21 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <section class="band" id="consult">
   <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">استشارة</span><h2>تحدث مع الطبيب</h2><p>إذا عندك سؤال قبل لا تحجز، اختار الطريقة اللي تناسبك.</p></div>
+    <div class="sec-head"><span class="eyebrow" data-en="Consultation">استشارة</span><h2 data-en="Talk to the dentist">تحدث مع الطبيب</h2><p data-en="Have a question before booking? Choose whatever suits you.">إذا عندك سؤال قبل لا تحجز، اختار الطريقة اللي تناسبك.</p></div>
     <div class="consult">
       <div class="opt">
         <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20l1-4.8A8 8 0 1 1 21 12z"/></svg></span>
-        <h3>واتساب</h3><p>ابعث صورة الحالة وسؤالك، ونرد عليك بأقرب وقت.</p>
-        <a class="btn" id="waBtn" href="#" target="_blank" rel="noopener">راسلنا على واتساب</a>
+        <h3 data-en="WhatsApp">واتساب</h3><p data-en="Send a photo of your case and your question, and we'll reply as soon as we can.">ابعث صورة الحالة وسؤالك، ونرد عليك بأقرب وقت.</p>
+        <a class="btn" id="waBtn" href="#" target="_blank" rel="noopener" data-en="Message us on WhatsApp">راسلنا على واتساب</a>
       </div>
       <div class="opt">
         <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></span>
-        <h3>استشارة فيديو</h3><p>جلسة أونلاين قصيرة مع الطبيب لتقييم الحالة قبل الزيارة.</p>
-        <a class="btn ghost" href="#booking" data-service="كشف واستشارة">اطلب موعد استشارة</a>
+        <h3 data-en="Video consultation">استشارة فيديو</h3><p data-en="A short online session with the dentist to assess your case before your visit.">جلسة أونلاين قصيرة مع الطبيب لتقييم الحالة قبل الزيارة.</p>
+        <a class="btn ghost" href="#booking" data-service="كشف واستشارة" data-en="Request a consultation">اطلب موعد استشارة</a>
       </div>
       <div class="opt">
         <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span>
-        <h3>انستغرام</h3><p>تابع الحالات الجديدة والشروحات اليومية، ورسالة مباشرة للأسئلة السريعة.</p>
+        <h3 data-en="Instagram">انستغرام</h3><p data-en="Follow new cases and daily explainers, or send a direct message for quick questions.">تابع الحالات الجديدة والشروحات اليومية، ورسالة مباشرة للأسئلة السريعة.</p>
         <a class="btn ghost" id="igBtn" href="#" target="_blank" rel="noopener" dir="ltr">@dr.zaid_alwadi</a>
       </div>
     </div>
@@ -402,21 +419,21 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <section id="location">
   <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">الموقع</span><h2>موقع العيادة</h2></div>
+    <div class="sec-head"><span class="eyebrow" data-en="Location">الموقع</span><h2 data-en="Clinic location">موقع العيادة</h2></div>
     <div class="mapbox">
       <iframe class="map" title="خريطة موقع عيادة ABC" src="https://www.google.com/maps?q=ABC%20dental%20clinic%20885R%2BMFP%20Baghdad&hl=ar&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       <div class="addr">
         <img class="abc" src="img/abc-logo.png" alt="ABC Dental Care">
-        <h3>عيادة ABC لطب وتجميل الأسنان</h3>
-        <p style="color:var(--muted);font-size:14px;margin-top:-6px">الوجهة الأولى لطب الأسنان</p>
-        <p>بغداد، المنصور، شارع 14 رمضان، قرب مثلجات المنار، مقابل فلافل الريحان وتيتانيوم جيم، الطابق الثالث</p>
-        <a class="btn" id="mapBtn" href="https://maps.app.goo.gl/EQBcay64xi1rCWyh6" target="_blank" rel="noopener">افتح الموقع على Google Maps</a>
+        <h3 data-en="ABC Dental &amp; Cosmetic Clinic">عيادة ABC لطب وتجميل الأسنان</h3>
+        <p style="color:var(--muted);font-size:14px;margin-top:-6px" data-en="Your first choice in dentistry">الوجهة الأولى لطب الأسنان</p>
+        <p data-en="Al-Mansour, 14 Ramadan Street, Baghdad – near Al-Manar ice cream, opposite Al-Rayhan falafel and Titanium Gym, 3rd floor">بغداد، المنصور، شارع 14 رمضان، قرب مثلجات المنار، مقابل فلافل الريحان وتيتانيوم جيم، الطابق الثالث</p>
+        <a class="btn" id="mapBtn" href="https://maps.app.goo.gl/EQBcay64xi1rCWyh6" target="_blank" rel="noopener" data-en="Open in Google Maps">افتح الموقع على Google Maps</a>
       </div>
     </div>
   </div>
 </section>
 
-<footer><div class="wrap"><span>© 2026 عيادة د. زيد الوادي</span><span>جميع الحقوق محفوظة</span></div></footer>
+<footer><div class="wrap"><span data-en="© 2026 Dr. Zaid Al-Wadi Clinic">© 2026 عيادة د. زيد الوادي</span><span data-en="All rights reserved">جميع الحقوق محفوظة</span></div></footer>
 
 <a class="wa" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="واتساب">
   <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20l1-4.8A8 8 0 1 1 21 12z"/></svg>
@@ -466,13 +483,14 @@ function media(t,img,reel){
   return '<div style="position:absolute;inset:0;display:grid;place-items:center;color:var(--accent);font-family:var(--f-display);font-size:40px">؟</div>';
 }
 function card(i){
-  return `<article class="card"><div class="media${i.reel?' reel':''}">${media(i.type,i.img,i.reel)}${(i.img||i.reel)?"":`<span class="chip">${label[i.type]}</span>`}</div>
-    <div class="body"><h3>${esc(i.title)}</h3>${i.text?`<p>${esc(i.text)}</p>`:""}</div></article>`;
+  return `<article class="card"><div class="media${i.reel?' reel':''}">${media(i.type,i.img,i.reel)}${(i.img||i.reel)?"":`<span class="chip">${(LANG==="en"?labelEn:label)[i.type]}</span>`}</div>
+    <div class="body"><h3>${esc(tx(i,"title"))}</h3>${tx(i,"text")?`<p>${esc(tx(i,"text"))}</p>`:""}</div></article>`;
 }
 function esc(t){return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 
 // الحالات (صور قبل وبعد)
-document.getElementById("casesGrid").innerHTML = SITE.items.filter(i=>i.img).map(card).join("");
+function renderCases(){ document.getElementById("casesGrid").innerHTML = SITE.items.filter(i=>i.img).map(card).join(""); }
+renderCases();
 
 // الفيديوهات: القائمة اليدوية + كل ريل جديد من الانستغرام تلقائياً
 let videos = SITE.items.filter(i=>i.reel && !SITE.hiddenReels.includes(i.reel));
@@ -514,14 +532,16 @@ async function loadInstagramFeed(){
 }
 loadInstagramFeed();
 
+function renderPhones(){
 document.getElementById("phones").innerHTML = SITE.phones.map((p,i)=>`
-  <div class="phone"><div><small>${p.label}</small><span class="num" id="n${i}">${p.number}</span></div>
-  <button class="mini" type="button" data-copy="${p.number}">نسخ الرقم</button></div>`).join("");
+  <div class="phone"><div><small>${LANG==="en"?TXT.en.phoneLabels[i]:p.label}</small><span class="num" id="n${i}">${p.number}</span></div>
+  <button class="mini" type="button" data-copy="${p.number}">${tt("copy")}</button></div>`).join("");
 document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",()=>{
   const t=b.dataset.copy;
-  navigator.clipboard?.writeText(t).then(()=>{b.textContent="تم النسخ"},()=>{selectText(b.previousElementSibling.querySelector(".num"))})
+  navigator.clipboard?.writeText(t).then(()=>{b.textContent=tt("copied")},()=>{selectText(b.previousElementSibling.querySelector(".num"))})
     ?? selectText(b.previousElementSibling.querySelector(".num"));
 }));
+}
 function selectText(el){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)}
 
 const wa="https://wa.me/"+SITE.whatsapp;
@@ -535,39 +555,87 @@ document.getElementById("bookForm").addEventListener("submit",async e=>{
   const f=e.target, ok=document.getElementById("bOk"), btn=f.querySelector("button[type=submit]");
   const n=f.name.value.trim(), p=f.phone.value.trim();
   ok.hidden=false;
-  if(!n||!p){ok.textContent="اكتب الاسم ورقم الهاتف حتى نكدر نتواصل وياك.";return;}
-  btn.disabled=true; ok.textContent="جاري الإرسال…";
+  if(!n||!p){ok.textContent=tt("need");return;}
+  btn.disabled=true; ok.textContent=tt("sending");
   try{
     const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(f)).toString()});
     if(!r.ok) throw 0;
-    ok.textContent="وصلنا طلبك. نتصل بيك خلال ساعات الدوام حتى نأكد الموعد."; f.reset();
-  }catch(_){ok.textContent="ما انرسل الطلب. جرّب مرة ثانية أو اتصل على 0781 100 5004.";}
+    ok.textContent=tt("sent"); f.reset();
+  }catch(_){ok.textContent=tt("fail");}
   btn.disabled=false;
 });
 
+/* ===== اللغة: عربي / English (للصفحة كلها) ===== */
+var LANG="ar";
+var labelEn={case:"Before & after", video:"Video", explain:"Explainer", implant:"Dental implants"};
+/* الترجمة الإنكليزية لعناوين الحالات والفيديوهات (حسب رمز الريل أو الصورة) */
+var EN={
+  "p/DgBOsncRQfT":["Dental implants","From our clinic"],
+  "img/case-1.jpg":["Treating decay between teeth","With a tooth-colored cosmetic filling"],
+  "img/case-2.jpg":["Replacing a metal filling","With a tooth-colored cosmetic restoration"],
+  "Dfpwfm-I2rX":["Closing gaps between front teeth","With natural-looking cosmetic fillings"],
+  "DfUx7hVRYqT":["Do fillings come with a warranty?","Our most asked question, answered in the video"],
+  "DfKkCtcPyB1":["Cosmetic fillings","Restoring the tooth's natural shape"],
+  "DdhBxznvtqy":["Root canal retreatment","Why a root canal sometimes needs redoing"],
+  "DcooPg0RvQx":["Restoring broken teeth","With natural, balanced cosmetic fillings"],
+  "DanzcY6NUnf":["From the UK to our clinic","Thank you for your trust"],
+  "DYnDQhkNyKn":["Several teeth in one session","Fewer visits for you"],
+  "DXw6_N7ofx9":["What are lab-made fillings?","And when we make them in the lab instead of the clinic"],
+  "DXj8J45tIjO":["A case the whole clinic celebrated","Clinic diaries"],
+  "DXC1dNoRgeO":["The good old days","Clinic diaries"],
+  "DWPDJ0iDYxU":["Don't let painkillers fool you","The pain comes back if the tooth isn't treated"],
+  "DWCfKaWjRSz":["Tooth pain is a warning","Don't ignore it before it gets worse"]
+};
+var TXT={
+  ar:{title:"د. زيد الوادي | طبيب أسنان تجميلي – عيادة ABC بغداد", copy:"نسخ الرقم", copied:"تم النسخ",
+      need:"اكتب الاسم ورقم الهاتف حتى نكدر نتواصل وياك.", sending:"جاري الإرسال…",
+      sent:"وصلنا طلبك. نتصل بيك خلال ساعات الدوام حتى نأكد الموعد.", fail:"ما انرسل الطلب. جرّب مرة ثانية أو اتصل على 0781 100 5004.",
+      dxMsg:"مرحبا، آني من الجالية العراقية وساكن برّا العراق، وناوي أنزل إجازة. أريد أحجز استشارة أونلاين ويّه د. زيد."},
+  en:{title:"Dr. Zaid Al-Wadi | Cosmetic Dentist – ABC Clinic, Baghdad", copy:"Copy number", copied:"Copied",
+      need:"Please enter your name and phone number so we can reach you.", sending:"Sending…",
+      sent:"We've received your request. We'll call you during clinic hours to confirm your appointment.", fail:"Your request wasn't sent. Please try again or call +964 781 100 5004.",
+      dxMsg:"Hi, I'm Iraqi living abroad and planning a trip to Iraq. I'd like to book an online consultation with Dr. Zaid.",
+      phoneLabels:["Bookings & enquiries · Clinic","Dr. Zaid's WhatsApp"]}
+};
+function tt(k){ return TXT[LANG==="en"?"en":"ar"][k]; }
+function tx(i,k){ if(LANG==="en"){ const e=EN[i.reel||i.img]; if(e) return k==="title"?e[0]:e[1]; } return i[k]; }
+
+function applyLang(l){
+  LANG = l==="en" ? "en" : "ar";
+  const H=document.documentElement; H.lang=LANG; H.dir = LANG==="ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-en]").forEach(el=>{
+    if(!("ar" in el.dataset)) el.dataset.ar = el.innerHTML;
+    el.innerHTML = LANG==="en" ? el.dataset.en : el.dataset.ar;
+  });
+  document.querySelectorAll("[data-en-ph]").forEach(el=>{
+    if(!("arPh" in el.dataset)) el.dataset.arPh = el.placeholder;
+    el.placeholder = LANG==="en" ? el.dataset.enPh : el.dataset.arPh;
+  });
+  document.title = tt("title");
+  const sec=document.getElementById("abroad"); sec.classList.remove("ar","en"); sec.classList.add(LANG);
+  document.getElementById("dxWa").href = "https://wa.me/"+SITE.whatsapp+"?text="+encodeURIComponent(tt("dxMsg"));
+  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.lang===LANG));
+  renderCases(); renderVideos(); renderPhones();
+  try{ localStorage.setItem("site-lang", LANG); }catch(_){}
+}
+document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>applyLang(b.dataset.lang)));
+
 /* ===== خانة المغتربين ===== */
-(function(){
-  const sec=document.getElementById("abroad"), tg=document.getElementById("dxToggle"), panel=document.getElementById("dxPanel");
-  const bAr=document.getElementById("dxAr"), bEn=document.getElementById("dxEn"), waB=document.getElementById("dxWa");
-  const msg={ar:"مرحبا، آني من الجالية العراقية وساكن برّا العراق، وناوي أنزل إجازة. أريد أحجز استشارة أونلاين ويّه د. زيد.",
-             en:"Hi, I'm Iraqi living abroad and planning a trip to Iraq. I'd like to book an online consult with Dr. Zaid."};
-  function setLang(l){
-    sec.classList.remove("ar","en"); sec.classList.add(l); sec.dir = l==="ar"?"rtl":"ltr";
-    bAr.setAttribute("aria-pressed",l==="ar"); bEn.setAttribute("aria-pressed",l==="en");
-    waB.href="https://wa.me/"+SITE.whatsapp+"?text="+encodeURIComponent(msg[l]);
-  }
-  function open(v){ panel.hidden=!v; tg.setAttribute("aria-expanded",v); }
-  tg.addEventListener("click",()=>open(panel.hidden));
-  bAr.addEventListener("click",()=>setLang("ar")); bEn.addEventListener("click",()=>setLang("en"));
-  setLang("ar");
-  // الرابط اللي ينتهي بـ #abroad يفتح الخانة مباشرة (لإعلانات الجالية)، و #abroad-en يفتحها بالإنكليزي
-  function fromHash(){
-    if(location.hash==="#abroad"){ open(true); }
-    if(location.hash==="#abroad-en"){ setLang("en"); open(true); sec.scrollIntoView(); }
-  }
-  fromHash(); window.addEventListener("hashchange",fromHash);
-  document.querySelectorAll('a[href="#abroad"]').forEach(a=>a.addEventListener("click",()=>open(true)));
-})();
+const dxSec=document.getElementById("abroad"), dxTg=document.getElementById("dxToggle"), dxPanel=document.getElementById("dxPanel");
+function dxOpen(v){ dxPanel.hidden=!v; dxTg.setAttribute("aria-expanded", v); }
+dxTg.addEventListener("click",()=>dxOpen(dxPanel.hidden));
+document.querySelectorAll('a[href="#abroad"]').forEach(a=>a.addEventListener("click",()=>dxOpen(true)));
+
+/* روابط خاصة: #abroad يفتح خانة المغتربين، #abroad-en يفتحها بالإنكليزي، #en / #ar يبدّل لغة الصفحة */
+function fromHash(){
+  const h=location.hash;
+  if(h==="#en"||h==="#abroad-en") applyLang("en");
+  if(h==="#ar") applyLang("ar");
+  if(h==="#abroad"||h==="#abroad-en"){ dxOpen(true); if(h==="#abroad-en") dxSec.scrollIntoView(); }
+}
+let startLang="ar"; try{ startLang = localStorage.getItem("site-lang") || "ar"; }catch(_){}
+applyLang(startLang);
+fromHash(); window.addEventListener("hashchange", fromHash);
 </script>
 
 </body>
