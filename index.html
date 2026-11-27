@@ -226,11 +226,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <section class="band" id="videos">
   <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">فيديوهات</span><h2>فيديوهات وشروحات</h2><p>شروحات تجاوب على أسئلتكم، ويوميات من العيادة. كل فيديو جديد بالانستغرام ينضاف هنا.</p></div>
+    <div class="sec-head"><span class="eyebrow">فيديوهات</span><h2>فيديوهات وشروحات وزراعة الأسنان</h2><p>شروحات تجاوب على أسئلتكم، ويوميات من العيادة. كل فيديو جديد بالانستغرام ينضاف هنا.</p></div>
     <div class="tabs" role="group" aria-label="تصفية الفيديوهات">
       <button class="tab" aria-pressed="true" data-f="all">الكل</button>
       <button class="tab" aria-pressed="false" data-f="video">فيديو</button>
       <button class="tab" aria-pressed="false" data-f="explain">شروحات</button>
+      <button class="tab" aria-pressed="false" data-f="implant">زراعة الأسنان</button>
     </div>
     <div class="grid" id="videoGrid"></div>
     <p class="empty-note" id="emptyNote" hidden>قريباً نضيف فيديوهات بهذا القسم. تابعنا على الانستغرام حتى تشوف الجديد.</p>
@@ -326,6 +327,8 @@ const SITE = {
   /* ريلز ما نريدها تطلع أبداً، حتى لو جت من الانستغرام */
   hiddenReels: ["C6zLLL5rrAi","C7CpIN0K_aq","C7UZ9tpKB1T","C7moG2vOBwd","CX6dvmQBs3z"],
   items: [
+    /* زراعة الأسنان: للبوستات اللي رابطها /p/ نكتب "p/" قبل الرمز */
+    { type:"implant", title:"زراعة الأسنان", text:"من شغلنا بالعيادة", reel:"p/DgBOsncRQfT" },
     { type:"case",    title:"علاج تسوس بين الأسنان",               text:"بحشوة تجميلية بلون السن", img:"img/case-1.jpg" },
     { type:"case",    title:"تبديل حشوة معدنية",                   text:"بترميم تجميلي بلون السن", img:"img/case-2.jpg" },
     /* فيديوهات الانستغرام: ضيف ريل جديد بنسخ سطر وتبديل رمز الريل (reel) من رابطه */
@@ -345,9 +348,9 @@ const SITE = {
 };
 /* ========================================== */
 
-const label = {case:"قبل وبعد", video:"فيديو", explain:"شرح"};
+const label = {case:"قبل وبعد", video:"فيديو", explain:"شرح", implant:"زراعة الأسنان"};
 function media(t,img,reel){
-  if(reel) return `<iframe src="https://www.instagram.com/reel/${reel}/embed" title="فيديو من انستغرام" loading="lazy" allowfullscreen scrolling="no"></iframe>`;
+  if(reel) return `<iframe src="https://www.instagram.com/${String(reel).startsWith("p/")?reel:"reel/"+reel}/embed" title="فيديو من انستغرام" loading="lazy" allowfullscreen scrolling="no"></iframe>`;
   if(img) return `<img src="${img}" alt="صورة الحالة قبل وبعد العلاج" loading="lazy">`;
   if(t==="case") return '<div class="ba"><div class="after">بعد</div><div class="before">قبل</div></div>';
   if(t==="video") return '<span class="play" aria-hidden="true"></span>';
