@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>د. زيد الوادي | طبيب أسنان تجميلي – عيادة ABC بغداد</title>
-<meta name="description" content="د. زيد الوادي، طبيب أسنان تجميلي مختص بالحشوات التجميلية وإعادة تأهيل الفم. عيادة ABC لطب وتجميل الأسنان، المنصور، شارع 14 رمضان، بغداد. احجز على 0781 100 5004.">
+<meta name="description" content="د. زيد الوادي، طبيب أسنان تجميلي مختص بالحشوات التجميلية وإعادة تأهيل الفم. عيادة ABC لطب وتجميل الأسنان، المنصور، شارع 14 رمضان، بغداد. احجز على ‎+964 781 100 5004.">
 <meta property="og:title" content="د. زيد الوادي | طبيب أسنان تجميلي">
 <meta property="og:description" content="حشوات تجميلية، حشوة جذر وتجميلية بجلسة وحدة، وابتسامة هوليوود. عيادة ABC – المنصور، بغداد.">
 <meta property="og:image" content="img/zaid.jpg">
@@ -178,7 +178,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .dx-bar>*{min-width:0}
 .dx-plane{width:52px;height:52px;border-radius:14px;background:rgb(255 255 255 / .16);display:grid;place-items:center;color:var(--dx-on)}
 .dx-tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--dx-on);background:rgb(255 255 255 / .18);padding:3px 12px;border-radius:999px}
-.dx-flag{display:inline-block;width:20px;height:13px;border-radius:2px;background:linear-gradient(#ce1126 0 33.3%,#fff 33.3% 66.6%,#111 66.6%);box-shadow:0 0 0 1px rgb(255 255 255 / .6)}
+.dx-flag{display:block;flex:none;width:27px;height:18px;border-radius:2px;box-shadow:0 0 0 1px rgb(255 255 255 / .7)}
 .dx-bar h2{font-size:clamp(18px,2.6vw,25px);margin-top:6px}
 .dx-bar h2 em{font-style:normal;color:var(--dx-hl)}
 .dx-toggle{white-space:nowrap;background:var(--dx-on);color:var(--dx-red);font-weight:700}
@@ -270,7 +270,7 @@ nav.links{min-width:0}
       <div class="dx-bar">
         <span class="dx-plane" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span>
         <div>
-          <span class="dx-tag"><span class="dx-flag" aria-hidden="true"></span><span class="dx-ar">خاص بالجالية العراقية خارج العراق</span><span class="dx-en">For Iraqis living abroad</span></span>
+          <span class="dx-tag"><svg class="dx-flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#ce1126"/><rect y="13.33" width="30" height="6.67" fill="#000"/><text x="15" y="12.4" text-anchor="middle" direction="rtl" font-family="Cairo,'IBM Plex Sans Arabic',sans-serif" font-weight="800" font-size="5.6" fill="#007a3d">الله أكبر</text></svg><span class="dx-ar">خاص بالجالية العراقية خارج العراق</span><span class="dx-en">For Iraqis living abroad</span></span>
           <h2><span class="dx-ar">نازل إجازة للعراق؟ <em>نخلّص أسنانك خلال أيام إجازتك</em>، قبل طيارة الرجوع.</span><span class="dx-en">Visiting Iraq? <em>We finish your dental work within your trip</em>, before your flight back.</span></h2>
         </div>
         <button class="btn dx-toggle" type="button" id="dxToggle" aria-expanded="false" aria-controls="dxPanel"><span class="dx-ar">اعرف التفاصيل</span><span class="dx-en">See details</span> <span class="chev" aria-hidden="true">▾</span></button>
@@ -442,8 +442,8 @@ nav.links{min-width:0}
 /* ====== كل المحتوى القابل للتعديل هنا ====== */
 const SITE = {
   phones: [
-    { label: "الحجز والاستعلامات · العيادة", number: "0781 100 5004" },
-    { label: "واتساب د. زيد",                number: "0783 300 1996" }
+    { label: "الحجز والاستعلامات · العيادة", number: "+964 781 100 5004" },
+    { label: "واتساب د. زيد",                number: "+964 783 300 1996" }
   ],
   whatsapp: "9647833001996",
   instagram: "https://www.instagram.com/dr.zaid_alwadi/",
@@ -588,7 +588,7 @@ var EN={
 var TXT={
   ar:{title:"د. زيد الوادي | طبيب أسنان تجميلي – عيادة ABC بغداد", copy:"نسخ الرقم", copied:"تم النسخ",
       need:"اكتب الاسم ورقم الهاتف حتى نكدر نتواصل وياك.", sending:"جاري الإرسال…",
-      sent:"وصلنا طلبك. نتصل بيك خلال ساعات الدوام حتى نأكد الموعد.", fail:"ما انرسل الطلب. جرّب مرة ثانية أو اتصل على 0781 100 5004.",
+      sent:"وصلنا طلبك. نتصل بيك خلال ساعات الدوام حتى نأكد الموعد.", fail:"ما انرسل الطلب. جرّب مرة ثانية أو اتصل على ‎+964 781 100 5004.",
       dxMsg:"مرحبا، آني من الجالية العراقية وساكن برّا العراق، وناوي أنزل إجازة. أريد أحجز استشارة أونلاين ويّه د. زيد."},
   en:{title:"Dr. Zaid Al-Wadi | Cosmetic Dentist – ABC Clinic, Baghdad", copy:"Copy number", copied:"Copied",
       need:"Please enter your name and phone number so we can reach you.", sending:"Sending…",
